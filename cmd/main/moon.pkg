@@ -1,0 +1,5 @@
+import {
+  "17848657412jx/moonbit-can-tool" @lib,
+}
+
+pkgtype(kind: "executable")
