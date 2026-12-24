@@ -1,0 +1,78 @@
+// Generated file, DON'T EDIT IT
+package "17848657412jx/moonbit-can-tool"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn build_diagnostic_session(Int32) -> Result[Array[Int32], CanError]
+
+pub fn build_ecu_reset(Int32) -> Result[Array[Int32], CanError]
+
+pub fn build_read_data_by_identifier(Int32) -> Result[Array[Int32], CanError]
+
+pub fn build_tester_present(Bool) -> Array[Int32]
+
+pub fn can_frame_data_length(CanFrame) -> Int32
+
+pub fn decode_can_frame(Array[Int32]) -> Result[CanFrame, CanError]
+
+pub fn encode_can_frame(CanFrame) -> Array[Int32]
+
+pub fn is_extended_id(Int32) -> Bool
+
+pub fn is_negative_response(Array[Int32]) -> Bool
+
+pub fn is_positive_response(Array[Int32], Int32) -> Bool
+
+pub fn is_standard_id(Int32) -> Bool
+
+pub fn is_valid_data(Array[Int32]) -> Bool
+
+pub fn nrc_name(Int32) -> String
+
+pub fn parse_can_frame(Int32, Array[Int32]) -> Result[CanFrame, CanError]
+
+pub fn parse_can_frame_remote(Int32, Int32) -> Result[CanFrame, CanError]
+
+pub fn parse_read_data_response(Array[Int32], Int32) -> Result[Array[Int32], CanError]
+
+pub fn parse_uds_response(Array[Int32], Int32) -> Result[UdsResponse, CanError]
+
+pub fn uds_positive_response_service(Int32) -> Int32
+
+pub fn uds_service_name(Int32) -> String
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum CanError {
+  InvalidId
+  InvalidDlc
+  InvalidDataByte
+  DataTooShort
+  DataTooLong
+  UnexpectedResponse
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CanFrame {
+  id : Int32
+  is_extended : Bool
+  is_remote : Bool
+  data : Array[Int32]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct UdsResponse {
+  is_positive : Bool
+  service : Int32
+  nrc : Int32
+  payload : Array[Int32]
+}
+
+// Type aliases
+
+// Traits
